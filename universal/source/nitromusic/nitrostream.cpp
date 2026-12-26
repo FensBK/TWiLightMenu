@@ -59,7 +59,7 @@ bool nitroStreamLoad(const char *path) {
 		return false;
 	}
 	// The randomized parts are different every time
-	nitroMusicRestart((u32)time(NULL) * 2654435761u + VCOUNT);
+	nitroMusicRestart((u32)time(NULL) * 2654435761u + REG_VCOUNT);
 	written = played = delay = 0;
 	fill(PREFILL_FRAMES);
 	stream.sampling_rate = NITROMUSIC_RATE;

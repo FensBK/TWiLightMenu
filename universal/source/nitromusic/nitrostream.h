@@ -2,6 +2,7 @@
  * nitrostream: plays nitromusic through a maxmod stream, in 16-bit stereo.
  */
 #pragma once
+#include <nds.h>
 #include <maxmod9.h>
 
 // Loads a sound archive and gets the stream ready. Returns false if the file
