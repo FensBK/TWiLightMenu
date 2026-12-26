@@ -36,6 +36,7 @@
 #define TFN_SYSTEM_UI_DIRECTORY             TFN_SYSTEM_DIR"themes/"
 #define TFN_SYSTEM_SOUND_DIRECTORY          "nitro:/sound"
 #define TFN_BETTER_DEFAULT_SOUND_BG         "/_nds/TWiLightMenu/addons/Better DSi Menu Music.wav"
+#define TFN_DSI_MENU_SOUND_ARCHIVE          "/_nds/TWiLightMenu/addons/DSi Menu Music.sdat"
 #define TFN_SYSTEM_SOUND_ADDON_DIRECTORY    "/_nds/TWiLightMenu/addons/Extra UI Music/dsimenu"
 #define TFN_SYSTEM_SOUND_CACHE_DIRECTORY    "/_nds/TWiLightMenu/cache/music"
 
@@ -152,6 +153,7 @@
 #define TFN_START_SOUND_BG          TFN_UI_DIRECTORY"/sound/bgm.start.wav"
 #define TFN_SOUND_BG                TFN_UI_DIRECTORY"/sound/bgm.wav"
 #define TFN_START_SOUND_BG_CACHE    TFN_UI_DIRECTORY"/sound/bgm.start.pcm.raw"
+#define TFN_SOUND_ARCHIVE           TFN_UI_DIRECTORY"/sound/bgm.sdat"
 #define TFN_SOUND_BG_CACHE          TFN_UI_DIRECTORY"/sound/bgm.pcm.raw"
 
 #define TFN_DEFAULT_SOUND_EFFECTBANK      TFN_SYSTEM_SOUND_DIRECTORY"/defaultfx.bin"

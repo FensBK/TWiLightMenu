@@ -1,3 +1,4 @@
+#include "nitrostream.h"
 #include "graphics.h"
 #include <nds.h>
 
@@ -109,6 +110,7 @@ void vBlankHandler()
 		SetBrightness(0, currentTheme == 4 ? -screenBrightness : screenBrightness);
 		SetBrightness(1, currentTheme == 4 ? -screenBrightness : screenBrightness);
 	}
+	nitroStreamUpdate();
 }
 
 void graphicsInit() {

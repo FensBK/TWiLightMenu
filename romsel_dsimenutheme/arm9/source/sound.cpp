@@ -9,6 +9,8 @@
 #include "language.h"
 #include "fileCopy.h"
 #include "streamingaudio.h"
+#include "nitrostream.h"
+#include "nitromusic.h"
 #include "string.h"
 #include "common/tonccpy.h"
 #include <algorithm>
@@ -176,7 +178,7 @@ void SoundControl::loadSfxEffects() {
 }
 
 SoundControl::SoundControl()
-	: stream_is_playing(false), stream_source(NULL), startup_sample_length(0), seekPos(0)
+	: stream_is_playing(false), stream_start_source(NULL), stream_source(NULL), startup_sample_length(0), seekPos(0)
  {
 
 	sndSys.mod_count = MSL_NSONGS;
@@ -206,6 +208,13 @@ SoundControl::SoundControl()
 
 void SoundControl::loadStream(const bool prepMsg) {
 	if (ms().dsiMusic == 0 || ms().theme == TWLSettings::EThemeSaturn) {
+		return;
+	}
+
+	// Live DSi Menu music, synthesized from a sound archive on the SD card
+	if ((ms().dsiMusic == 3 && nitroStreamLoad(std::string(TFN_SOUND_ARCHIVE).c_str()))
+	 || (ms().dsiMusic == 1 && nitroStreamLoad(TFN_DSI_MENU_SOUND_ARCHIVE))) {
+		logPrint("Using live music\n\n");
 		return;
 	}
 
@@ -470,6 +479,10 @@ mm_sfxhand SoundControl::playLidClose(u8 panning) { if (!sfxDataLoaded || !sfxHa
 mm_sfxhand SoundControl::playLidOpen(u8 panning)  { if (!sfxDataLoaded || !sfxHasLidSounds()) return (mm_sfxhand)NULL; snd_lidOpen.panning = panning;  return mmEffectEx(&snd_lidOpen); }
 
 void SoundControl::beginStream() {
+	if (nitroStreamLoaded()) {
+		nitroStreamBegin();
+		return;
+	}
 	if (!stream_source || stream_is_playing) return;
 
 	// open the stream
@@ -479,6 +492,10 @@ void SoundControl::beginStream() {
 }
 
 void SoundControl::stopStream() {
+	if (nitroStreamLoaded()) {
+		nitroStreamEnd();
+		return;
+	}
 	if (!stream_source || !stream_is_playing) return;
 
 	stream_is_playing = false;
@@ -486,6 +503,10 @@ void SoundControl::stopStream() {
 }
 
 void SoundControl::unloadStream() {
+	if (nitroStreamLoaded()) {
+		nitroStreamFree();
+		return;
+	}
 	if (!stream_source || !stream_is_playing) return;
 
 	stream_is_playing = false;
@@ -505,6 +526,10 @@ void SoundControl::cancelFadeOutStream() {
 }
 
 void SoundControl::setStreamDelay(u32 delay) {
+	if (nitroStreamLoaded()) {
+		nitroStreamSetDelay(delay * (NITROMUSIC_RATE / 8) / (16000 / 8)); // The startup sound is always 16 kHz
+		return;
+	}
 	sample_delay_count = delay;
 }
 
@@ -528,6 +553,10 @@ void SoundControl::setStreamDelay(u32 delay) {
 // filled_samples <= streaming_buf_ptr
 // fill_requested == false
 volatile void SoundControl::updateStream() {
+	if (nitroStreamLoaded()) {
+		nitroStreamUpdate();
+		return;
+	}
 	
 	if (!stream_is_playing) return;
 	if (fill_requested && filled_samples < STREAMING_BUF_LENGTH) {

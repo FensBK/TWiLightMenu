@@ -1,4 +1,6 @@
 #include "common/singleton.h"
+#include "common/systemdetails.h"
+#include "nitrostream.h"
 #include <maxmod9.h>
 
 #include "soundbank.h"
@@ -112,6 +114,11 @@ class SoundEffect
 		if (settingsMusic == 0) {
 			return;
 		}
+		// Live DSi System Settings music, synthesized from a sound archive on the SD card
+		if (settingsMusic == 1 && nitroStreamLoad(sys().isRunFromSD() ? "sd:/_nds/TWiLightMenu/addons/DSi Settings Music.sdat" : "fat:/_nds/TWiLightMenu/addons/DSi Settings Music.sdat")) {
+			nitroStreamBegin();
+			return;
+		}
 		// Play settings music
 		if (settingsMusic == 2) {
 			mmLoad(MOD_SETTINGS3D);
@@ -127,12 +134,14 @@ class SoundEffect
 
     void stopBgMusic()
     {
-        if (!mmActive()) return;
+        const bool live = nitroStreamLoaded();
+        if (!live && !mmActive()) return;
 
 		*(int*)0x02003004 = 1; // Fade out sound
 		for (int i = 0; i < 25; i++)
 			swiWaitForVBlank();
-		mmStop();
+		if (live) nitroStreamFree();
+		else mmStop();
 		*(int*)0x02003004 = 0; // Cancel sound fade out
     }
 

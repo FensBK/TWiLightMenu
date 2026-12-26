@@ -1,0 +1,39 @@
+name: Build live DSi music
+
+on:
+  push:
+    branches: ["musica-dsi-ao-vivo"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:20241104
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Setup environment
+        run: |
+          git config --global safe.directory '*'
+          git tag -f v27.25.1 # The version shown in the settings
+      - name: Build the DSi menu and the settings
+        shell: bash
+        run: |
+          mkdir -p /tmp/out
+          set -o pipefail
+          make -C romsel_dsimenutheme dist 2>&1 | tee /tmp/out/log-dsimenu.txt
+          make -C settings dist 2>&1 | tee /tmp/out/log-settings.txt
+          cp 7zfile/_nds/TWiLightMenu/dsimenu.srldr 7zfile/_nds/TWiLightMenu/settings.srldr /tmp/out/
+      - name: Publish the result to the build branch
+        if: always()
+        shell: bash
+        run: |
+          cd /tmp/out
+          git init -q -b build-musica-dsi
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Build of $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-musica-dsi
