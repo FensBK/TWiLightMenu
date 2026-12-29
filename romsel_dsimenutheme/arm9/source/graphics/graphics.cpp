@@ -18,6 +18,7 @@
 
 ------------------------------------------------------------------*/
 
+#include "nitrostream.h"
 #include "graphics.h"
 #include <ctime>
 #include <cmath>
@@ -1634,6 +1635,9 @@ void vBlankHandler() {
 	}
 
 	bottomBgRefresh(); // Refresh the background image on vblank
+
+	// Keep the live music going, no matter what the main loop is waiting for
+	nitroStreamUpdate();
 }
 
 bool allowNewPhotoLoad = true;

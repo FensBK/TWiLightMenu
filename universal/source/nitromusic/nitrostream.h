@@ -15,7 +15,7 @@ void nitroStreamEnd(void);	// Can be started again with nitroStreamBegin()
 void nitroStreamFree(void);
 
 // Synthesizes the music that was played since the last call.
-// Call this once per frame, either from the main loop or from the VBlank handler.
+// Call this from the VBlank handler: the main loop can be busy for many frames.
 void nitroStreamUpdate(void);
 
 // Silence before the music, in stereo samples at NITROMUSIC_RATE

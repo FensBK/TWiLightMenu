@@ -553,10 +553,7 @@ void SoundControl::setStreamDelay(u32 delay) {
 // filled_samples <= streaming_buf_ptr
 // fill_requested == false
 volatile void SoundControl::updateStream() {
-	if (nitroStreamLoaded()) {
-		nitroStreamUpdate();
-		return;
-	}
+	if (nitroStreamLoaded()) return; // Updated by the VBlank handler
 	
 	if (!stream_is_playing) return;
 	if (fill_requested && filled_samples < STREAMING_BUF_LENGTH) {
