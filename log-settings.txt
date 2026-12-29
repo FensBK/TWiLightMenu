@@ -1,0 +1,127 @@
+make: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings'
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings/bootloader'
+make[2]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings/bootloader/build'
+arm9clear.arm.c
+boot.c
+dldi_patcher.c
+fat.c
+i2c.c
+lzss.c
+sdmmc.c
+tonccpy.c
+arm-none-eabi-gcc -g -mthumb -mthumb-interwork -flto  -I/__w/TWiLightMenu/TWiLightMenu/settings/bootloader/build -I/__w/TWiLightMenu/TWiLightMenu/settings/bootloader/../../universal/include -I/opt/devkitpro/libnds/include -I/__w/TWiLightMenu/TWiLightMenu/settings/bootloader/build -Ttext=0 -x assembler-with-cpp -nostartfiles -nostdlib /__w/TWiLightMenu/TWiLightMenu/settings/bootloader/arm9code/mpu_reset.s -o mpu_reset.elf
+arm-none-eabi-objcopy -O binary mpu_reset.elf mpu_reset.bin
+arm9mpu_reset.s
+bios.s
+io_dldi.s
+load_crt0.s
+linking load.elf
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: warning: /__w/TWiLightMenu/TWiLightMenu/settings/bootloader/load.elf has a LOAD segment with RWX permissions
+built ... load.bin
+make[2]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings/bootloader/build'
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings/bootloader'
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootstub'
+arm-none-eabi-objcopy -O binary bootstub.elf /__w/TWiLightMenu/TWiLightMenu/settings/data/bootstub.bin
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootstub'
+make -C arm7
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm7'
+make[2]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm7/build'
+card_init.c
+encryption.c
+main.c
+tonccpy.c
+my_codec.c
+my_i2c.c
+my_input.c
+my_touch.c
+dldi.c
+my_sdmmc.c
+my_system.c
+linking settings.elf
+make[2]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm7/build'
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm7'
+cp arm7/settings.elf settings.arm7.elf
+make -C arm9
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm9'
+bootstub.bin
+load.bin
+sample Sample 8 is at 492/296 of 4718
+sample Sample 10 is at 504/300 of 34666
+sample Sample 9 is at 516/304 of 16122
+sample  is at 528/308 of 0
+sample  is at 540/312 of 0
+sample  is at 552/316 of 0
+sample Sample 1 is at 432/24496 of 210
+sample Sample 0 is at 444/24500 of 1354
+sample  is at 456/24504 of 0
+sample  is at 468/24508 of 0
+sample  is at 480/24512 of 0
+sample  is at 492/24516 of 0
+sample  is at 504/24520 of 0
+sample  is at 516/24524 of 0
+sample  is at 528/24528 of 0
+sample  is at 540/24532 of 0
+soundbank.bin
+grit /__w/TWiLightMenu/TWiLightMenu/settings/arm9/../gfx/saturn_bg.png -fts -osaturn_bg
+saturn_bg.s
+grit /__w/TWiLightMenu/TWiLightMenu/settings/arm9/../gfx/sub_bg.png -fts -osub_bg
+sub_bg.s
+grit /__w/TWiLightMenu/TWiLightMenu/settings/arm9/../gfx/top_bg.png -fts -otop_bg
+top_bg.s
+gbarunner2settings.cpp
+language.cpp
+main.cpp
+settingsgui.cpp
+standaloneStubs.cpp
+SwitchState.cpp
+twlFlashcard.cpp
+nitromusic.cpp
+nitrostream.cpp
+FontGraphic.cpp
+fontHandler.cpp
+graphics.cpp
+TextEntry.cpp
+fileCopy.cpp
+bootstrapsettings.cpp
+ColorLut.itcm.cpp
+customLaunchers.cpp
+dlplayPatch.cpp
+dsiBanner.cpp
+flashcard.cpp
+inifile.cpp
+logging.cpp
+stringtool.cpp
+systemdetails.cpp
+twlmenusettings.cpp
+DSpicoLauncher.cpp
+mainAll.cpp
+encryption.c
+myDSiMode.c
+read_card.c
+lzss.c
+my_rumble.c
+nitrofs.c
+nds_bootstrap_loader.c
+nds_loader_arm9.c
+tonccpy.c
+libfat_ext.c
+my_gurumeditation.c
+my_sd.c
+my_dldi.s
+linking settings.elf
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: /opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/lib/thumb/libstdc++.a(cow-string-inst.o): in function `std::string::_Rep::_M_is_shared() const':
+(.text._ZNKSs4_Rep12_M_is_sharedEv[_ZNKSs4_Rep12_M_is_sharedEv]+0xa): warning: This implementation of __sync_synchronize is a stub with no effect.  Relink with
+  -specs=sync-{none,dmb,cp15dmb}.specs
+to specify exactly which barrier format to use and avoid this warning
+lto-wrapper: warning: using serial compilation of 7 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: /opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/lib/thumb/libstdc++.a(cow-string-inst.o): note: the message above does not take linker garbage collection into account
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: warning: /__w/TWiLightMenu/TWiLightMenu/settings/arm9/settings.elf has a LOAD segment with RWX permissions
+rm saturn_bg.s top_bg.s sub_bg.s
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings/arm9'
+cp arm9/settings.elf settings.arm9.elf
+ndstool	-u 00030004 -g SRLA 01 "TWLMENUPP" -c settings.nds -7 settings.arm7.elf -9 settings.arm9.elf -d nitrofiles \
+		-b icon.bmp "Settings;TWiLight Menu++;Rocket Robz"
+Nintendo DS rom tool 2.3.1 - Jan  8 2024
+by Rafael Vuijk, Dave Murphy, Alexei Karpenko
+make: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/settings'

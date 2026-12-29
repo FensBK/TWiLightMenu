@@ -1,0 +1,154 @@
+make: Entering directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme'
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu'
+make[2]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/build'
+arm9clear.arm.c
+boot.c
+dldi_patcher.c
+fat.c
+i2c.c
+lzss.c
+sdmmc.c
+tonccpy.c
+arm-none-eabi-gcc -g -mthumb -mthumb-interwork -flto  -I/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/build -I/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/..//include -I/opt/devkitpro/libnds/include -I/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/build -Ttext=0 -x assembler-with-cpp -nostartfiles -nostdlib /__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/arm9code/mpu_reset.s -o mpu_reset.elf
+arm-none-eabi-objcopy -O binary mpu_reset.elf mpu_reset.bin
+arm9mpu_reset.s
+bios.s
+io_dldi.s
+load_crt0.s
+linking load.elf
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: warning: /__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/load.elf has a LOAD segment with RWX permissions
+built ... load.bin
+make[2]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu/build'
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootloader_menu'
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootstub'
+arm-none-eabi-gcc -Wl,-Ttext=0 -x assembler-with-cpp -nostartfiles -nostdlib bootstub.s -o bootstub.elf
+arm-none-eabi-objcopy -O binary bootstub.elf /__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/data/bootstub.bin
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/universal/bootstub'
+make -C arm7
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm7'
+make[2]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm7/build'
+main.c
+my_codec.c
+my_i2c.c
+my_input.c
+my_touch.c
+dldi.c
+my_sdmmc.c
+my_system.c
+linking romsel_dsimenutheme.elf
+make[2]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm7/build'
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm7'
+cp arm7/romsel_dsimenutheme.elf romsel_dsimenutheme.arm7.elf
+make -C arm9
+make[1]: Entering directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9'
+bootstub.bin
+load.bin
+grit /__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/../gfx/bubbles.png -fts -obubbles
+bubbles.s
+cheat.cpp
+date.cpp
+errorScreen.cpp
+esrbSplash.cpp
+fileBrowse.cpp
+fileCopy.cpp
+gbaswitch.cpp
+iconTitle.cpp
+language.cpp
+main.cpp
+module_params.cpp
+ndsheaderbanner.cpp
+perGameSettings.cpp
+sound.cpp
+standaloneStubs.cpp
+SwitchState.cpp
+nitromusic.cpp
+nitrostream.cpp
+color.cpp
+FontGraphic.cpp
+fontHandler.cpp
+graphics.cpp
+iconHandler.cpp
+launchDots.cpp
+paletteEffects.cpp
+queueControl.cpp
+TextEntry.cpp
+Texture.cpp
+ThemeConfig.cpp
+themefilenames.cpp
+ThemeTextures.cpp
+colortool.cpp
+DSpicoLauncher.cpp
+mainAll.cpp
+bootstrapsettings.cpp
+ColorLut.itcm.cpp
+customLaunchers.cpp
+dlplayPatch.cpp
+dsiBanner.cpp
+flashcard.cpp
+inifile.cpp
+logging.cpp
+stringtool.cpp
+systemdetails.cpp
+twlmenusettings.cpp
+exptools.cpp
+launchExecutor.cpp
+launchPlanner.cpp
+lodepng.cpp
+crc.c
+streamingaudio.c
+/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/source/streamingaudio.c: In function 'free_streaming_buf':
+/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/source/streamingaudio.c:37:14: warning: passing argument 1 of 'free' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   37 |         free(play_stream_buf);
+      |              ^~~~~~~~~~~~~~~
+In file included from /opt/devkitpro/libnds/include/nds/arm9/dynamicArray.h:34,
+                 from /opt/devkitpro/libnds/include/nds.h:256,
+                 from /__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/source/streamingaudio.h:6,
+                 from /__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/source/streamingaudio.c:1:
+/opt/devkitpro/devkitARM/arm-none-eabi/include/stdlib.h:94:15: note: expected 'void *' but argument is of type 'volatile s16 *' {aka 'volatile short int *'}
+   94 | void    free (void *) _NOTHROW;
+      |               ^~~~~~
+/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/source/streamingaudio.c:38:14: warning: passing argument 1 of 'free' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   38 |         free(fill_stream_buf);
+      |              ^~~~~~~~~~~~~~~
+/opt/devkitpro/devkitARM/arm-none-eabi/include/stdlib.h:94:15: note: expected 'void *' but argument is of type 'volatile s16 *' {aka 'volatile short int *'}
+   94 | void    free (void *) _NOTHROW;
+      |               ^~~~~~
+crypto.c
+f_xy.c
+nandio.c
+sector0.c
+utils.c
+adpcm-lib.c
+adpcm-xq.c
+aes.c
+encryption.c
+myDSiMode.c
+read_card.c
+libfat_ext.c
+my_gurumeditation.c
+lzss.c
+my_rumble.c
+nitrofs.c
+io_g6_common.c
+io_m3_common.c
+io_sc_common.c
+nds_bootstrap_loader.c
+nds_loader_arm9.c
+tonccpy.c
+my_sd.c
+my_dldi.s
+linking romsel_dsimenutheme.elf
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: /opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/lib/thumb/libstdc++.a(guard.o): in function `__cxa_guard_acquire':
+(.text.__cxa_guard_acquire+0x12): warning: This implementation of __sync_synchronize is a stub with no effect.  Relink with
+  -specs=sync-{none,dmb,cp15dmb}.specs
+to specify exactly which barrier format to use and avoid this warning
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: /opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/lib/thumb/libstdc++.a(guard.o): note: the message above does not take linker garbage collection into account
+/opt/devkitpro/devkitARM/bin/../lib/gcc/arm-none-eabi/14.2.0/../../../../arm-none-eabi/bin/ld: warning: /__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9/romsel_dsimenutheme.elf has a LOAD segment with RWX permissions
+rm bubbles.s
+make[1]: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme/arm9'
+cp arm9/romsel_dsimenutheme.elf romsel_dsimenutheme.arm9.elf
+ndstool	-u 00030004 -g SRLA 01 "TWLMENUPP" -c romsel_dsimenutheme.nds -7 romsel_dsimenutheme.arm7.elf -9 romsel_dsimenutheme.arm9.elf -d nitrofiles \
+  -b icon.bmp "DSi-based themes;TWiLight Menu++;Rocket Robz"
+Nintendo DS rom tool 2.3.1 - Jan  8 2024
+by Rafael Vuijk, Dave Murphy, Alexei Karpenko
+make: Leaving directory '/__w/TWiLightMenu/TWiLightMenu/romsel_dsimenutheme'
